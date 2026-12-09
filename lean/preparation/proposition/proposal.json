@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonempty compact set $K\\subset\\mathbb C$ with logarithmic capacity $\\operatorname{cap}(K)=1$",
+      "id": "compact-capacity-one-domain",
+      "lean_fragment": "∀ K : Set ℂ, IsCompact K → K.Nonempty →\n    GhoshRamachandranCapacityOne.TransfiniteDiameterOne K →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $s\\ge 2$ put\n$$\nd_s(K)=\\left(\\sup_{(a_1,\\ldots,a_s)\\in K^s}\\prod_{1\\le i<j\\le s}|a_i-a_j|\\right)^{2/(s(s-1))}.\n$$",
+      "id": "finite-point-diameter",
+      "lean_fragment": "∏ i : Fin s, ∏ j ∈ Finset.Ioi i, ‖a i - a j‖\n\n/-- The finite-point diameter, used at `s ≥ 2` in the limit. -/\nnoncomputable def GhoshRamachandranCapacityOne.pointDiameter (K : Set ℂ) (s : ℕ) : ℝ :=\n  (⨆ a : {a : Fin s → ℂ // ∀ i, a i ∈ K}, GhoshRamachandranCapacityOne.vandermonde a.1) ^\n    ((2 : ℝ) / (s * (s - 1) : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The capacity-one hypothesis is $\\lim_{s\\to\\infty}d_s(K)=1$.",
+      "id": "transfinite-limit",
+      "lean_fragment": "Filter.Tendsto (GhoshRamachandranCapacityOne.pointDiameter K) Filter.atTop (nhds 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $P_n(K)$ be the monic complex polynomials of degree $n$ with every zero in $K$, counting multiplicities.",
+      "id": "admissible-polynomials",
+      "lean_fragment": "p.Monic ∧ p.natDegree = n ∧ ∀ z : ℂ, p.IsRoot z → z ∈ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p\\in P_n(K)$ write $\\Lambda_p=\\{z\\in\\mathbb C:|p(z)|<1\\}$ and let $m$ denote planar Lebesgue measure.",
+      "id": "strict-lemniscate-area",
+      "lean_fragment": "MeasureTheory.volume {z : ℂ | ‖p.eval z‖ < 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_n(K)=\\inf_{p\\in P_n(K)}m(\\Lambda_p).\n$$",
+      "id": "fixed-degree-infimum",
+      "lean_fragment": "⨅ (p : Polynomial ℂ) (_ : GhoshRamachandranCapacityOne.InP K n p),\n    GhoshRamachandranCapacityOne.lemniscateArea p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_n(K)=\\Theta(1/n)\\qquad\\text{or}\\qquad A_n(K)=\\Theta(1/\\log n).\n$$\nHere $\\Theta$ means upper and lower bounds by positive constant multiples of the indicated sequence for all sufficiently large integer degrees. The choice of order and the constants may depend on $K$.",
+      "id": "either-eventual-order",
+      "lean_fragment": "(fun n : ℕ => (GhoshRamachandranCapacityOne.minimalArea K n).toReal) =Θ[Filter.atTop]\n      (fun n : ℕ => 1 / (n : ℝ)) ∨\n    (fun n : ℕ => (GhoshRamachandranCapacityOne.minimalArea K n).toReal) =Θ[Filter.atTop]\n      (fun n : ℕ => 1 / Real.log n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0198a1837523cd45e0db05a71aa7762d6ee2d35",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the positive assertion that every nonempty capacity-one compact has minimal-area sequence of order Θ(1/n) or Θ(1/log n).",
+      "credit": "Subhajit Ghosh and Koushik Ramachandran pose the question and prove the interval upper bound in Theorem 4.1. Section 4 credits Krishnapur, Lundberg and Ramachandran for the disc lower bound. The later TrureTuring disproof is CapacityOneAreaDecayRate.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Section 4 compares the closed unit disc and the interval [−2,2], two capacity-one compacts with different minimal-area behavior.",
+      "statement": "For every nonempty compact set $K\\subset\\mathbb C$ with logarithmic capacity $\\operatorname{cap}(K)=1$, is the minimal unit-lemniscate area $A_n(K)$ always of one of the following two orders as $n\\to\\infty$?\n$$\nA_n(K)=\\Theta(1/n)\\qquad\\text{or}\\qquad A_n(K)=\\Theta(1/\\log n).\n$$\nHere $\\Theta$ means upper and lower bounds by positive constant multiples of the indicated sequence for all sufficiently large integer degrees. The choice of order and the constants may depend on $K$.",
+      "title": "Ghosh–Ramachandran’s capacity-one lemniscate area decay question"
+    },
+    "zh": {
+      "contribution": "冻结命题断言，每个容量为一的非空复平面紧集的最小面积序列，都具有 Θ(1/n) 或 Θ(1/log n) 量级。",
+      "credit": "Subhajit Ghosh 和 Koushik Ramachandran 在论文第 4 节提出问题，并在定理 4.1 证明区间上界。圆盘下界引自 Krishnapur、Lundberg 和 Ramachandran。后续形式化否证是 TrureTuring 提交 837f9c718ae0607cf45876459311ba4677717d22 的 CapacityOneAreaDecayRate.result。",
+      "motivation": "论文第 4 节用闭单位圆盘的下界与区间 [−2,2] 的上界说明，容量为一时，最小面积的衰减速度可以因紧集而异。",
+      "statement": "对每个对数容量 $\\operatorname{cap}(K)=1$ 的非空复平面紧集 $K$，单位次水平集的最小面积 $A_n(K)$ 在 $n\\to\\infty$ 时是否总具有以下两种量级之一？\n$$\nA_n(K)=\\Theta(1/n)\\qquad\\text{或}\\qquad A_n(K)=\\Theta(1/\\log n).\n$$\n这里的 $\\Theta$ 表示对所有充分大的整数次数，都有相应序列的正倍数给出的上界与下界。量级的选择和所用常数可以依赖于 $K$。",
+      "title": "Ghosh–Ramachandran 关于容量为 1 的紧集的多项式单位次水平集最小面积衰减问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-084008-819E-GhoshRamachandranCapacityOneLemniscateAreaDecay",
+  "review_scope": {
+    "boundary_cases": "Compact sets may be disconnected or contain isolated points. Natural atTop permits discarding the first two indices in the point diameter and rate definitions.",
+    "correspondence": {
+      "conclusion": "For each eligible compact K the proposition asserts A_n(K) = Θ(1/n) or A_n(K) = Θ(1/log n) as n tends to infinity.",
+      "correspondence": "The Lean membership, strict sublevel, extended nonnegative area infimum and transfinite-diameter definitions encode the source objects. IsTheta at natural atTop encodes the manuscript's two-sided reading of “decay like.”",
+      "definitions": "P_n(K) consists of the monic complex polynomials of degree n whose zeros all lie in K. A_n(K) is the infimum of the planar areas of their strict unit lemniscates. Capacity is expressed using finite-point diameters and their limit.",
+      "hypotheses": "The universally quantified K is a nonempty compact subset of ℂ with logarithmic capacity one. The limit in positive integer degrees imposes eventual comparisons.",
+      "reviewer": "site-review-fDu6VUTKIs-RdziaIC6gbWzMDu4PoHX6joLaM-b9pHA",
+      "scope": "The target formalizes the universal capacity-one rate dichotomy asked in §4. It leaves the connected-set Fekete question and the universal zero-infimum question as independent statements.",
+      "source_statement": "Subhajit Ghosh and Koushik Ramachandran, A note on the Erdős minimal area problem, arXiv:2604.03036v3, §4 p. 10, opening paragraph's final sentence. Section 1 p. 1 and equations (1)–(2) fix the polynomial, area and capacity notation."
+    },
+    "dependencies": "Section 1 equations (1)–(2) and its stated capacity equivalence, and the Fekete tuple objective in §3 p. 4, provide the mathematical definitions. Mathlib supplies polynomials, complex Lebesgue volume, classical indexed suprema and infima, and asymptotics.",
+    "domains": "The compact sets, tuples, polynomial coefficients and evaluations live in ℂ, with natural degrees and tuple lengths. Areas are extended nonnegative reals and asymptotic comparisons use real values.",
+    "nonvacuity": "The closed unit disc is a capacity-one compact. For each nonempty compact K, a point a in K yields an admissible polynomial (z−a)^n with sublevel area π for every positive degree.",
+    "preparer": "site-publication-e0198a1837523cd45e0db05a71aa7762d6ee2d35",
+    "reviewer": "site-review-fDu6VUTKIs-RdziaIC6gbWzMDu4PoHX6joLaM-b9pHA",
+    "source_sha256": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f",
+    "target_digest": "be2f038e41fd02922db4ffc587c331508158558d47f20d0f181b21781bb4593d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhajit Ghosh",
+      "Koushik Ramachandran"
+    ],
+    "locator": "§4, p. 10, opening paragraph, final sentence (“It will be interesting to determine whether … or whether other rates are possible”). arXiv:2604.03036v3. §1, p. 1, opening definitions and equations (1)–(2) for minimal area and logarithmic capacity.",
+    "path": "README.md",
+    "prior_credit": "Ghosh and Ramachandran posed the rate question in §4 and proved the interval upper bound in Theorem 4.1. They cite Krishnapur, Lundberg and Ramachandran for the disc lower bound. TrureTuring’s pinned Lean result refutes the two-rate restriction using the closed unit disc with the isolated point 4 adjoined.",
+    "revision": "e0198a1837523cd45e0db05a71aa7762d6ee2d35",
+    "sha256": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f"
+  },
+  "source_digest": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f",
+  "sources": {
+    "README.md": {
+      "sha256": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Analysis.Asymptotics.Lemmas\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Complex\nimport Mathlib.Order.Interval.Finset.Fin\n\nopen scoped BigOperators ENNReal Topology\nopen Filter Asymptotics\n\n/-- The product of distances over unordered pairs of entries in a tuple. -/\nnoncomputable def GhoshRamachandranCapacityOne.vandermonde {s : ℕ}\n    (a : Fin s → ℂ) : ℝ :=\n  ∏ i : Fin s, ∏ j ∈ Finset.Ioi i, ‖a i - a j‖\n\n/-- The finite-point diameter, used at `s ≥ 2` in the limit. -/\nnoncomputable def GhoshRamachandranCapacityOne.pointDiameter (K : Set ℂ) (s : ℕ) : ℝ :=\n  (⨆ a : {a : Fin s → ℂ // ∀ i, a i ∈ K}, GhoshRamachandranCapacityOne.vandermonde a.1) ^\n    ((2 : ℝ) / (s * (s - 1) : ℝ))\n\n/-- Logarithmic capacity one, expressed by the transfinite diameter. -/\ndef GhoshRamachandranCapacityOne.TransfiniteDiameterOne (K : Set ℂ) : Prop :=\n  Filter.Tendsto (GhoshRamachandranCapacityOne.pointDiameter K) Filter.atTop (nhds 1)\n\n/-- The monic degree-`n` polynomials whose complex roots lie in `K`. -/\ndef GhoshRamachandranCapacityOne.InP (K : Set ℂ) (n : ℕ) (p : Polynomial ℂ) : Prop :=\n  p.Monic ∧ p.natDegree = n ∧ ∀ z : ℂ, p.IsRoot z → z ∈ K\n\n/-- Planar Lebesgue measure of the strict unit lemniscate. -/\nnoncomputable def GhoshRamachandranCapacityOne.lemniscateArea (p : Polynomial ℂ) : ℝ≥0∞ :=\n  MeasureTheory.volume {z : ℂ | ‖p.eval z‖ < 1}\n\n/-- The infimum of unit-lemniscate areas at a fixed degree. -/\nnoncomputable def GhoshRamachandranCapacityOne.minimalArea (K : Set ℂ) (n : ℕ) : ℝ≥0∞ :=\n  ⨅ (p : Polynomial ℂ) (_ : GhoshRamachandranCapacityOne.InP K n p),\n    GhoshRamachandranCapacityOne.lemniscateArea p\n\n/-- The two proposed asymptotic orders in Ghosh–Ramachandran, §4, p. 10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ K : Set ℂ, IsCompact K → K.Nonempty →\n    GhoshRamachandranCapacityOne.TransfiniteDiameterOne K →\n    (fun n : ℕ => (GhoshRamachandranCapacityOne.minimalArea K n).toReal) =Θ[Filter.atTop]\n      (fun n : ℕ => 1 / (n : ℝ)) ∨\n    (fun n : ℕ => (GhoshRamachandranCapacityOne.minimalArea K n).toReal) =Θ[Filter.atTop]\n      (fun n : ℕ => 1 / Real.log n)\n",
+    "state": "preparing",
+    "target_digest": "be2f038e41fd02922db4ffc587c331508158558d47f20d0f181b21781bb4593d"
+  },
+  "target_id": "proposition"
+}

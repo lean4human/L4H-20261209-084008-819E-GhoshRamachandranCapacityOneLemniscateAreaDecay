@@ -24,6 +24,30 @@
           "value": "该问题探问容量为 1 是否将最小面积的衰减限制在两个特定量级。第 4 节比较了闭单位圆盘的下界与区间 [−2,2] 的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Compact sets may be disconnected or contain isolated points. Natural atTop permits discarding the first two indices in the point diameter and rate definitions.",
+        "correspondence": {
+          "conclusion": "For each eligible compact K the proposition asserts A_n(K) = Θ(1/n) or A_n(K) = Θ(1/log n) as n tends to infinity.",
+          "correspondence": "The Lean membership, strict sublevel, extended nonnegative area infimum and transfinite-diameter definitions encode the source objects. IsTheta at natural atTop encodes the manuscript's two-sided reading of “decay like.”",
+          "definitions": "P_n(K) consists of the monic complex polynomials of degree n whose zeros all lie in K. A_n(K) is the infimum of the planar areas of their strict unit lemniscates. Capacity is expressed using finite-point diameters and their limit.",
+          "hypotheses": "The universally quantified K is a nonempty compact subset of ℂ with logarithmic capacity one. The limit in positive integer degrees imposes eventual comparisons.",
+          "reviewer": "site-review-fDu6VUTKIs-RdziaIC6gbWzMDu4PoHX6joLaM-b9pHA",
+          "scope": "The target formalizes the universal capacity-one rate dichotomy asked in §4. It leaves the connected-set Fekete question and the universal zero-infimum question as independent statements.",
+          "source_statement": "Subhajit Ghosh and Koushik Ramachandran, A note on the Erdős minimal area problem, arXiv:2604.03036v3, §4 p. 10, opening paragraph's final sentence. Section 1 p. 1 and equations (1)–(2) fix the polynomial, area and capacity notation."
+        },
+        "dependencies": "Section 1 equations (1)–(2) and its stated capacity equivalence, and the Fekete tuple objective in §3 p. 4, provide the mathematical definitions. Mathlib supplies polynomials, complex Lebesgue volume, classical indexed suprema and infima, and asymptotics.",
+        "domains": "The compact sets, tuples, polynomial coefficients and evaluations live in ℂ, with natural degrees and tuple lengths. Areas are extended nonnegative reals and asymptotic comparisons use real values.",
+        "evidence": {
+          "audit_sha256": "29b7b219e7817fd68d56003edac4f3075ec400b653e45e29babbb67e352d53a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c46c138d1e2308166c1d51c6a47e39f2829216ed051207591677118d14bd915"
+        },
+        "nonvacuity": "The closed unit disc is a capacity-one compact. For each nonempty compact K, a point a in K yields an admissible polynomial (z−a)^n with sublevel area π for every positive degree.",
+        "preparer": "site-publication-e0198a1837523cd45e0db05a71aa7762d6ee2d35",
+        "reviewer": "site-review-fDu6VUTKIs-RdziaIC6gbWzMDu4PoHX6joLaM-b9pHA",
+        "source_sha256": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f",
+        "target_digest": "be2f038e41fd02922db4ffc587c331508158558d47f20d0f181b21781bb4593d"
+      },
       "source": {
         "authors": [
           "Subhajit Ghosh",
@@ -35,7 +59,7 @@
         "revision": "e0198a1837523cd45e0db05a71aa7762d6ee2d35",
         "sha256": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be2f038e41fd02922db4ffc587c331508158558d47f20d0f181b21781bb4593d"
     }
   }
