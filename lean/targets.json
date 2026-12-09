@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-084008-819E-GhoshRamachandranCapacityOneLemniscateAreaDecay",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonempty compact set $K\\subset\\mathbb C$ with logarithmic capacity $\\operatorname{cap}(K)=1$, is the minimal unit-lemniscate area $A_n(K)$ always of one of the following two orders as $n\\to\\infty$?\n$$\nA_n(K)=\\Theta(1/n)\\qquad\\text{or}\\qquad A_n(K)=\\Theta(1/\\log n).\n$$\nHere $\\Theta$ means upper and lower bounds by positive constant multiples of the indicated sequence for all sufficiently large integer degrees. The choice of order and the constants may depend on $K$.",
+          "title": "Ghosh–Ramachandran’s capacity-one lemniscate area decay question",
+          "value": "The question asks whether capacity one forces a choice between two specific rates of area decay. Section 4 compares the lower bound for the closed unit disc with the upper bound for the interval [−2,2]."
+        },
+        "zh": {
+          "statement": "对每个对数容量 $\\operatorname{cap}(K)=1$ 的非空复平面紧集 $K$，单位次水平集的最小面积 $A_n(K)$ 在 $n\\to\\infty$ 时是否总具有以下两种量级之一？\n$$\nA_n(K)=\\Theta(1/n)\\qquad\\text{或}\\qquad A_n(K)=\\Theta(1/\\log n).\n$$\n这里的 $\\Theta$ 表示对所有充分大的整数次数，都有相应序列的正倍数给出的上界与下界。量级的选择和所用常数可以依赖于 $K$。",
+          "title": "Ghosh–Ramachandran 关于容量为 1 的紧集的多项式单位次水平集最小面积衰减问题",
+          "value": "该问题探问容量为 1 是否将最小面积的衰减限制在两个特定量级。第 4 节比较了闭单位圆盘的下界与区间 [−2,2] 的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Subhajit Ghosh",
+          "Koushik Ramachandran"
+        ],
+        "locator": "§4, p. 10, opening paragraph, final sentence (“It will be interesting to determine whether … or whether other rates are possible”). arXiv:2604.03036v3. §1, p. 1, opening definitions and equations (1)–(2) for minimal area and logarithmic capacity.",
+        "path": "README.md",
+        "prior_credit": "Ghosh and Ramachandran posed the rate question in §4 and proved the interval upper bound in Theorem 4.1. They cite Krishnapur, Lundberg and Ramachandran for the disc lower bound. TrureTuring’s pinned Lean result refutes the two-rate restriction using the closed unit disc with the isolated point 4 adjoined.",
+        "revision": "e0198a1837523cd45e0db05a71aa7762d6ee2d35",
+        "sha256": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f"
+      },
+      "state": "preparing",
+      "target_digest": "be2f038e41fd02922db4ffc587c331508158558d47f20d0f181b21781bb4593d"
+    }
+  }
 }
