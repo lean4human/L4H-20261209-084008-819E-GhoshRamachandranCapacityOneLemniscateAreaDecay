@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive capacity already forces nonemptiness. The formula includes the unit disc, the interval [−2,2], and the union of the closed unit disc and {4}.",
+      "clause": "compact-capacity-one-domain",
+      "conclusion": "The asymptotic disjunction applies to each eligible K, with the choice of branch and the constants allowed to vary with K.",
+      "definitions": "Set ℂ specifies the complex plane and IsCompact uses its usual metric topology. TransfiniteDiameterOne refers to convergence of finite-point diameters.",
+      "dependencies": "Section 1 identifies logarithmic capacity with transfinite diameter. The opening paragraph of §4 provides the compact capacity-one setting for the question.",
+      "hypotheses": "The three hypotheses are compactness, nonemptiness and capacity equal to one, for the same K. They permit disconnected compacts and isolated points.",
+      "nonvacuity": "The source gives the closed unit disc and the interval [−2,2] as capacity-one examples. Each is compact and nonempty.",
+      "quantifiers": "The universal binder ranges over every subset K of the complex plane satisfying the three following hypotheses.",
+      "scope_and_credit": "Subhajit Ghosh and Koushik Ramachandran pose the question for capacity-one compacts. The connected-set restriction belongs to their separate Fekete minimization question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated coordinates are admissible and contribute zero when s ≥ 2. The two initial indices s = 0 and s = 1 are outside the eventual limit.",
+      "clause": "finite-point-diameter",
+      "conclusion": "The Lean pointDiameter computes the finite-point diameter that enters the transfinite-diameter limit defining capacity one.",
+      "definitions": "Fin s indexes the entries, Finset.Ioi i supplies exactly the larger indices, and real exponentiation raises the distance-product supremum to 2/[s(s−1)].",
+      "dependencies": "Section 1 identifies the transfinite-diameter formulation of capacity and §3 p. 4 gives the corresponding Fekete tuple objective with the same exponent.",
+      "hypotheses": "The tuple subtype requires each entry to lie in K. On the eligible compact nonempty K, the product range is nonempty and bounded above.",
+      "nonvacuity": "Every nonempty K admits a constant tuple of each length. In the closed unit disc, distinct roots of unity give positive products for every s ≥ 2.",
+      "quantifiers": "For each s at least two the supremum ranges over all ordered length-s tuples, with the norm product taken once for each index pair i < j.",
+      "scope_and_credit": "This tuple objective defines the capacity hypothesis in the source question. The target uses the supremum of the products and imposes no Fekete condition on the competing polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite changes in the diameter sequence preserve this predicate, so the total Lean values for s = 0 and s = 1 have no effect.",
+      "clause": "transfinite-limit",
+      "conclusion": "The predicate supplies exactly the equality cap(K) = 1 in the source question. It applies before either asymptotic branch is asserted.",
+      "definitions": "Filter.Tendsto from natural atTop to nhds 1 is ordinary convergence of the finite-point diameter sequence to one.",
+      "dependencies": "The logarithmic energy definition is equation (2) on p. 1. The adjoining sentence identifies its capacity with the transfinite diameter used by the frozen target.",
+      "hypotheses": "The surrounding universal proposition separately assumes compactness and nonemptiness, the setting of the source's capacity equivalence.",
+      "nonvacuity": "The closed unit disc has transfinite diameter one. The pinned proof also checks this limit for the closed unit disc with {4} adjoined.",
+      "quantifiers": "The limit is over the same K and all sufficiently large natural tuple lengths s, for every real neighborhood of one.",
+      "scope_and_credit": "Section 4 addresses the equality case of capacity one. The exponential formula for capacity greater than one in the same paper has a different hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one is included. At degree zero the constant one can qualify in Lean, and that initial term has no effect on either asymptotic order.",
+      "clause": "admissible-polynomials",
+      "conclusion": "The membership predicate denotes exactly P_n(K) for positive n, providing the domain of the infimum in equation (1).",
+      "definitions": "The monic and natDegree predicates select monic polynomials of degree n. Over ℂ their factorization into n linear factors lists each root with its multiplicity.",
+      "dependencies": "The product formula for P_n(K) is on p. 1. Mathlib's Polynomial.Monic, natDegree and IsRoot express its conditions over the algebraically closed field ℂ.",
+      "hypotheses": "The allowed polynomials have coefficients in ℂ and all zeros in the given K. Multiplicities and repeated roots remain eligible.",
+      "nonvacuity": "For any a in a nonempty K and positive n, the monic polynomial (z−a)^n has degree n and every root at a.",
+      "quantifiers": "At each eventual natural degree n, every polynomial is tested for eligibility, and every complex root of each candidate is constrained to lie in K.",
+      "scope_and_credit": "Ghosh and Ramachandran adopt this root-constrained class. The class allows every admissible polynomial including competitors that use repeated roots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The level set |p(z)| = 1 is excluded by the strict inequality. Positive-degree monic polynomials have bounded open unit sublevel sets.",
+      "clause": "strict-lemniscate-area",
+      "conclusion": "The measured value equals m(Λ_p) as used in the source definition of the fixed-degree infimum.",
+      "definitions": "Polynomial.eval is complex evaluation, the complex norm is modulus, and Mathlib's volume on ℂ is planar Lebesgue measure.",
+      "dependencies": "The first paragraph of §1 supplies the strict unit lemniscate and the next paragraph uses Lebesgue measure in the complex plane.",
+      "hypotheses": "The source uses threshold one and the strict inequality |p(z)| < 1. The same conditions appear in the Lean set comprehension.",
+      "nonvacuity": "For (z−a)^n and n positive, the measured set is the open unit disc about a and its area is π.",
+      "quantifiers": "For each admissible polynomial, the measured subset contains exactly those points z of the complex plane satisfying the strict inequality.",
+      "scope_and_credit": "The measured area from the source is that of the full sublevel set, including all its components, wherever they lie in ℂ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty competitor class would give a vacuous infinity value. The nonempty K assumption supplies competitors for every positive degree and avoids that issue.",
+      "clause": "fixed-degree-infimum",
+      "conclusion": "The resulting sequence is A_n(K) from equation (1), with one value per degree and no minimizer attainment requirement.",
+      "definitions": "The area infimum is in the extended nonnegative reals. Its finite value is projected by toReal for the real asymptotic comparisons in the conclusion.",
+      "dependencies": "Equation (1) on p. 1 defines A_n(K) by this fixed-degree infimum and separately defines ϑ(K) by taking a further infimum over n.",
+      "hypotheses": "The hypotheses on K supply a point a for the competitor (z−a)^n, yielding a finite upper bound π for every positive n.",
+      "nonvacuity": "The competitors (z−a)^n ensure the infimum is over a nonempty class and lies in [0,π], so toReal preserves its finite value.",
+      "quantifiers": "For each separate admissible K and fixed degree n, the two indexed infima range over precisely the polynomials possessing the membership predicate.",
+      "scope_and_credit": "The rate question of Ghosh and Ramachandran concerns the A_n(K) sequence. The separate Erdős–Herzog–Piranian question concerns ϑ(K).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural atTop disregards the initial degrees and the values of the totalized reciprocals at n = 0 or n = 1. For n ≥ 2 both rates are positive.",
+      "clause": "either-eventual-order",
+      "conclusion": "The frozen proposition asserts the positive universal disjunction. A capacity-one compact that fails both branches proves its negation.",
+      "definitions": "Mathlib's IsTheta is mutual eventual Big-O. The area is nonnegative and both comparison sequences are eventually positive, giving the two-sided inequalities stated in the manuscript.",
+      "dependencies": "The last sentence of the opening §4 paragraph on p. 10 supplies both scales and the alternative. Mathlib Asymptotics and Real.log represent the manuscript's interpretation.",
+      "hypotheses": "The same compact nonempty capacity-one K and the same fixed-degree minimal-area sequence appear in both branches of the disjunction.",
+      "nonvacuity": "The benchmarks are positive for n ≥ 2, and their ratio log(n)/n tends to zero. The two branches represent genuinely distinct asymptotic orders.",
+      "quantifiers": "The branch is chosen for each K. Within a branch two positive bounding constants apply simultaneously at all natural degrees beyond a threshold, with all three allowed to depend on K.",
+      "scope_and_credit": "Ghosh and Ramachandran asked the two-rate question. TrureTuring's fixed CapacityOneAreaDecayRate.result refutes it by excluding both eventual lower bounds for the closed unit disc union {4}.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c46c138d1e2308166c1d51c6a47e39f2829216ed051207591677118d14bd915",
+  "repository": "lean4human/L4H-20261209-084008-819E-GhoshRamachandranCapacityOneLemniscateAreaDecay",
+  "reviewer_operation": "site-review-fDu6VUTKIs-RdziaIC6gbWzMDu4PoHX6joLaM-b9pHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The closing sentence of the opening §4 paragraph on p. 10 of arXiv:2604.03036v3 asks whether A_n(K) can decay only like 1/n or 1/log n, or whether other rates are possible. Its preceding sentences set the domain of compact sets of capacity one. Section 1 p. 1 gives the strict unit lemniscate, the monic root-constrained degree class, planar Lebesgue measure, equation (1) for the fixed-degree area infimum, and the capacity equivalence next to equation (2). Section 3 p. 4 displays the finite-tuple objective with exponent 2/[s(s−1)]. The frozen README and both publication languages make the two-sided interpretation explicit, and Target.lean expresses it as the positive universal disjunction. Each branch has eventual bounds with K-dependent constants, and the two initial degrees are immaterial. Compactness bounds the tuple products and a repeated-root competitor bounds the area infimum, so its real projection preserves the finite area. The question is due to Ghosh and Ramachandran. The later formal negation is the pinned TrureTuring result. Its isolated-point example also has area tending to zero along all degrees by the general competitor estimate, so it exhibits actual decay beyond the two proposed orders.",
+  "source_digest": "cc800b24ddc6dec6953e1e0ee0e8bc444a78a2c093eb9201f1723fb52d93668f",
+  "target_id": "proposition"
+}
